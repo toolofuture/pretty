@@ -13,7 +13,8 @@ let gameState = {
     isDrawing: false,
     lastPosition: { x: 0, y: 0 },
     brushColor: '#ff4757',
-    brushSize: 15
+    brushSize: 15,
+    hue: 0
 };
 
 // DOM Elements
@@ -151,7 +152,14 @@ function startDrawing(e) {
 function draw(e) {
     if (!gameState.isDrawing) return;
     ctx.beginPath();
-    ctx.strokeStyle = gameState.brushColor;
+
+    if (gameState.brushColor === 'rainbow') {
+        ctx.strokeStyle = `hsl(${gameState.hue}, 100%, 50%)`;
+        gameState.hue = (gameState.hue + 5) % 360;
+    } else {
+        ctx.strokeStyle = gameState.brushColor;
+    }
+
     ctx.moveTo(gameState.lastPosition.x, gameState.lastPosition.y);
     ctx.lineTo(e.offsetX, e.offsetY);
     ctx.stroke();
@@ -199,6 +207,7 @@ function showResult(starCount) {
     if (starCount === 3) {
         title.textContent = "최고예요! 완벽해요!";
         msg.textContent = "정말 아름다운 글씨를 썼네요!";
+        createConfetti();
     } else if (starCount > 0) {
         title.textContent = "참 잘했어요!";
         msg.textContent = "조금만 더 정성껏 써볼까요?";
@@ -242,6 +251,36 @@ function loadProgress() {
 function updateStats() {
     const total = Object.values(gameState.stars).reduce((a, b) => a + b, 0);
     document.getElementById('total-stars').textContent = total;
+}
+
+function createConfetti() {
+    const screen = document.getElementById('game-container');
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-10px';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        screen.appendChild(confetti);
+
+        const velocity = Math.random() * 5 + 2;
+        const angle = Math.random() * Math.PI * 2;
+        let x = 0;
+        let y = 0;
+
+        const animation = setInterval(() => {
+            y += velocity;
+            x += Math.sin(y * 0.1) * 2;
+            confetti.style.transform = `translate(${x}px, ${y}px) rotate(${y * 2}deg)`;
+
+            if (y > window.innerHeight) {
+                clearInterval(animation);
+                confetti.remove();
+            }
+        }, 16);
+    }
 }
 
 init();
