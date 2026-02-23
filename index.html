@@ -4,65 +4,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>반짝반짝 예쁜 글씨 연습장</title>
+    <title>말랑말랑 글씨 탐험대</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
-    <div class="app-container">
-        <header>
-            <h1>✨ 반짝반짝 예쁜 글씨 연습장 ✨</h1>
-            <p>초등학생 친구를 위한 악필 교정 프로그램</p>
-        </header>
+    <div id="game-container">
+        <!-- 메인 메뉴 -->
+        <div id="main-menu" class="screen">
+            <div class="sky-bg">
+                <div class="cloud cloud1"></div>
+                <div class="cloud cloud2"></div>
+            </div>
+            <div class="content">
+                <h1 class="game-title">✨ 말랑말랑 ✨<br>글씨 탐험대</h1>
+                <p class="subtitle">글씨를 쓰고 보물을 찾아 떠나자!</p>
+                <button id="start-btn" class="big-btn">탐험 시작하기!</button>
+            </div>
+        </div>
 
-        <main>
-            <section class="sidebar">
-                <h2>글자 골라보기</h2>
-                <div class="char-categories">
-                    <button class="category-btn active" data-type="consonant">자음</button>
-                    <button class="category-btn" data-type="vowel">모음</button>
-                    <button class="category-btn" data-type="word">단어</button>
+        <!-- 스테이지 선택 -->
+        <div id="stage-select" class="screen hidden">
+            <div class="header">
+                <button class="back-btn">⬅ 뒤로</button>
+                <h2>탐험 지도를 골라봐!</h2>
+                <div class="stats">내 점수: <span id="total-stars">0</span> ⭐</div>
+            </div>
+            <div class="map-container">
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-type="consonant">기초 자음</button>
+                    <button class="tab-btn" data-type="vowel">기초 모음</button>
+                    <button class="tab-btn" data-type="word">비밀 단어</button>
                 </div>
-                <div class="char-grid" id="char-grid">
-                    <!-- 글자들이 여기에 들어갑니다 -->
+                <div id="stage-grid" class="stage-grid">
+                    <!-- 스테이지 버튼들이 여기에 생성됨 -->
                 </div>
-            </section>
+            </div>
+        </div>
 
-            <section class="practice-area">
-                <div class="canvas-container">
-                    <div class="guide-text" id="guide-text">가</div>
-                    <canvas id="canvas"></canvas>
-                    <div class="canvas-grid-lines">
-                        <div class="horizontal"></div>
-                        <div class="vertical"></div>
+        <!-- 플레이 화면 -->
+        <div id="play-screen" class="screen hidden">
+            <div class="play-header">
+                <button class="back-to-map">⬅ 지도보기</button>
+                <div class="target-display">이번 글자: <span id="current-char-display">ㄱ</span></div>
+                <div class="timer">시간: <span id="limit-timer">∞</span></div>
+            </div>
+
+            <div class="main-play-area">
+                <div class="canvas-box">
+                    <div id="guide-char" class="guide-char">ㄱ</div>
+                    <canvas id="game-canvas"></canvas>
+                    <div class="grid-helper">
+                        <div class="h-line"></div>
+                        <div class="v-line"></div>
                     </div>
                 </div>
 
-                <div class="controls">
-                    <div class="tool-group">
-                        <label for="color-picker">펜 색깔:</label>
-                        <input type="color" id="color-picker" value="#333333">
+                <div class="play-controls">
+                    <div class="brush-settings">
+                        <div class="color-dot active" style="background: #ff4757;" data-color="#ff4757"></div>
+                        <div class="color-dot" style="background: #2ed573;" data-color="#2ed573"></div>
+                        <div class="color-dot" style="background: #1e90ff;" data-color="#1e90ff"></div>
+                        <div class="color-dot" style="background: #ffa502;" data-color="#ffa502"></div>
+                        <div class="color-dot" style="background: #333333;" data-color="#333333"></div>
                     </div>
-                    <div class="tool-group">
-                        <label for="thickness">두께:</label>
-                        <input type="range" id="thickness" min="2" max="20" value="8">
-                    </div>
-                    <div class="btn-group">
-                        <button id="clear-btn" class="secondary-btn">지우기</button>
-                        <button id="save-btn" class="primary-btn">참 잘했어요! (저장)</button>
-                    </div>
+                    <button id="reset-canvas" class="round-btn">🧹 싹싹 지우기</button>
+                    <button id="finish-btn" class="big-btn primary">다 썼어요!</button>
                 </div>
-            </section>
-        </main>
+            </div>
+        </div>
 
-        <footer>
-            <p>&copy; 2026 Antigravity - 친구의 예쁜 글씨를 응원해요!</p>
-        </footer>
+        <!-- 결과 팝업 -->
+        <div id="result-overlay" class="overlay hidden">
+            <div class="result-card">
+                <h2 id="result-title">우와 대단해!</h2>
+                <div class="stars-display">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+                <p id="result-msg">정말 예쁜 글씨야!</p>
+                <div class="result-btns">
+                    <button id="retry-btn" class="sub-btn">다시 하기</button>
+                    <button id="next-btn" class="main-btn">다음 탐험으로!</button>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <!-- 파티클 효과용 컨테이너 -->
+    <div id="particles-js"></div>
+
     <script src="script.js"></script>
 </body>
 
